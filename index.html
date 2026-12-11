@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Canteen Calculator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+</head>
+<body>
+  <h1>School Canteen Calculator</h1>
+
+  <label for="price">Price of one item:</label>
+  <input type="text" id="price" placeholder="e.g. 2" />
+  <br /><br />
+
+  <label for="quantity">Quantity:</label>
+  <input type="text" id="quantity" placeholder="e.g. 1" />
+  <br /><br />
+
+  <button type="button" onclick="calculateTotal()">Calculate Total</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calculateTotal() {
+      //const will make the values unchangeable
+      const priceRaw = document.getElementById("price").value.trim();
+      const quantityRaw = document.getElementById("quantity").value.trim();
+      const resultEl = document.getElementById("result");
+
+      // Convert prices
+      const price = Number(priceRaw);
+      const quantity = Number(quantityRaw);
+
+      // Check if either value is empty, not a number, or quantity is not an integer
+      if (
+        priceRaw === "" ||
+        quantityRaw === "" ||
+        Number.isNaN(price) ||
+        Number.isNaN(quantity) ||
+        !Number.isInteger(quantity)
+      ) {
+        resultEl.textContent = "Please enter numbers only.";
+      } else if (quantity <= 0) {
+        // Quantity must be at least 1
+        resultEl.textContent = "Quantity must be at least 1";
+      } else {
+        // Calculate initial total
+        let total = price * quantity;
+
+        // Applying discounts
+        if (total >= 200) {
+          total = total * 0.90; // 10% discount
+        } else if (total >= 100) {
+          total = total * 0.95; // 5% discount
+        } else {
+          total = total; // No discount
+        }
+
+        // Rounding to 2 decimal places and display
+        const roundedTotal = Math.round(total * 100) / 100;
+        resultEl.textContent = roundedTotal;
+      }
+    }
+  </script>
+</body>
+</html>
